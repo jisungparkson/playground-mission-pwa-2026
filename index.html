@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>운동장 미션</title>
+  <meta name="theme-color" content="#26352e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" type="button" aria-label="처음 화면">
+        <span class="brand-mark">운동장</span>
+        <strong>미션</strong>
+      </button>
+      <div id="progressDots" class="progress-dots" aria-label="진행 상태"></div>
+    </header>
+
+    <section id="studentView" class="view active">
+      <div class="setup-card">
+        <p class="eyebrow">1단계 · 모둠 정보</p>
+        <h1>모둠을 준비하세요</h1>
+        <label>
+          <span>모둠 이름</span>
+          <input id="teamName" type="text" placeholder="예: 햇살 모둠" maxlength="20" />
+        </label>
+        <label>
+          <span>모둠원 이름</span>
+          <input id="memberNames" type="text" placeholder="예: 지민, 수아, 민준, 하은" />
+        </label>
+        <fieldset class="start-zone">
+          <legend>출발 구역</legend>
+          <div class="zone-options">
+            <label><input type="radio" name="startZone" value="1" checked /><span><b>1구역</b><small>줄넘기</small></span></label>
+            <label><input type="radio" name="startZone" value="2" /><span><b>2구역</b><small>철봉</small></span></label>
+            <label><input type="radio" name="startZone" value="3" /><span><b>3구역</b><small>균형 자세</small></span></label>
+          </div>
+        </fieldset>
+        <button id="startMissionButton" class="primary-button next-button" type="button">다음</button>
+      </div>
+    </section>
+
+    <section id="missionView" class="view">
+      <div id="guideStep" class="wizard-step" data-step="guide">
+        <article class="guide-card">
+          <p id="missionZone" class="eyebrow"></p>
+          <h1 id="missionTitle"></h1>
+          <div class="mission-badges"><span id="missionPeople"></span><span id="missionMedia"></span></div>
+          <div class="instruction-card"><h2>장소</h2><p id="missionPlace"></p></div>
+          <div class="instruction-card"><h2>방법</h2><p id="missionMethod"></p></div>
+          <div id="balanceExample" class="balance-example" hidden>
+            <h2>예시 자세</h2>
+            <img src="assets/balance-example.svg" alt="한 발로 서서 팔을 옆으로 편 균형 자세 예시" />
+          </div>
+          <button id="toDrawButton" class="primary-button next-button" type="button">다음</button>
+        </article>
+      </div>
+
+      <div id="drawStep" class="wizard-step" data-step="draw" hidden>
+        <article class="step-card">
+          <p class="eyebrow">2단계 · 수행자 뽑기</p>
+          <h1>누가 수행할까요?</h1>
+          <div id="performerList" class="performer-list empty">아직 뽑기 전이에요</div>
+          <button id="drawButton" class="primary-button" type="button">수행자 뽑기</button>
+          <button id="toRecordButton" class="primary-button next-button" type="button" disabled>다음</button>
+        </article>
+      </div>
+
+      <div id="recordStep" class="wizard-step" data-step="record" hidden>
+        <article class="step-card record-step-card">
+          <div class="record-heading">
+            <div><p class="eyebrow">3단계 · 기록하기</p><h1 id="recordTitle">카메라를 준비하세요</h1></div>
+            <div id="timer" class="timer" hidden>00:00.0</div>
+          </div>
+          <video id="cameraPreview" autoplay muted playsinline hidden></video>
+          <img id="photoPreview" alt="찍은 사진 미리보기" hidden />
+          <div id="emptyPreview" class="empty-preview"><span id="previewIcon">📷</span><p id="previewText">촬영하거나 파일을 선택하세요</p></div>
+          <div class="record-actions">
+            <button id="cameraButton" class="secondary-button" type="button">카메라로 촬영</button>
+            <button id="fileButton" class="secondary-button" type="button">파일에서 선택</button>
+            <input id="mediaFile" type="file" accept="image/*,video/*" hidden />
+          </div>
+          <div id="captureActions" class="capture-actions" hidden>
+            <button id="stopButton" class="danger-button" type="button">촬영 종료</button>
+            <button id="retakeButton" class="secondary-button" type="button">다시 찍기</button>
+            <button id="saveButton" class="primary-button" type="button">저장하기</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="completeStep" class="wizard-step" data-step="complete" hidden>
+        <article class="step-card complete-card">
+          <div class="complete-check">✓</div>
+          <p class="eyebrow">완료</p>
+          <h1 id="completeTitle">미션을 완료했어요!</h1>
+          <div id="nextMissionInfo" class="next-mission-info"></div>
+          <button id="nextMissionButton" class="primary-button next-button" type="button">다음 미션 시작</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="teacherView" class="view">
+      <div class="section-heading teacher-heading">
+        <div><p class="eyebrow">TEACHER VIEW</p><h1>미션 기록</h1></div>
+        <button id="clearButton" class="clear-button" type="button">수업 기록 지우기</button>
+      </div>
+      <div id="recordSummary" class="record-summary"></div>
+      <div id="recordsGrid" class="records-grid"></div>
+    </section>
+  </main>
+
+  <button id="teacherButton" class="teacher-button" type="button">선생님 화면</button>
+  <button id="offlineStatus" class="offline-status" type="button" hidden>
+    <span class="status-dot"></span>
+    <span id="offlineStatusText">오프라인 준비 중...</span>
+  </button>
+  <div id="installGuide" class="install-guide" hidden>
+    <div class="install-guide-card" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+      <button id="closeInstallGuide" class="install-guide-close" type="button" aria-label="닫기">×</button>
+      <p class="eyebrow">홈 화면에 추가</p>
+      <h2 id="installGuideTitle">태블릿에 앱처럼 설치하기</h2>
+      <div id="installGuideSteps"></div>
+      <button id="installAppButton" class="primary-button" type="button" hidden>앱 설치하기</button>
+    </div>
+  </div>
+
+  <div id="drawModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="drawTitle" hidden>
+    <div class="draw-modal-card">
+      <p class="eyebrow">PERFORMER PICK</p>
+      <h2 id="drawTitle">누가 할까요?</h2>
+      <div id="drawCount" class="draw-count"></div>
+      <div id="drawName" class="draw-name">모둠원</div>
+      <button id="closeDrawModal" class="modal-close" type="button">닫기</button>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="confirm-card">
+      <h2 id="confirmTitle">기록을 모두 지울까요?</h2>
+      <p>지운 기록은 다시 복구할 수 없습니다.</p>
+      <div>
+        <button id="cancelClear" class="secondary-button" type="button">취소</button>
+        <button id="confirmClear" class="danger-button" type="button">모두 지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
